@@ -160,8 +160,11 @@ while running:
             shotsOnFire = False
             screen.fill((0, 0, 0))
             playAgain = pygame.transform.scale(pygame.image.load("play again.png"), (100, 50))
+            home = pygame.transform.scale(pygame.image.load("homebutton.png"), (100, 50))
             rectPlayAgain = pygame.Rect(320, 270, 100, 50)
+            rectHome = pygame.Rect(320, 330, 100, 50)
             screen.blit(playAgain, rectPlayAgain)
+            screen.blit(home ,rectHome)
 
             if pygame.mouse.get_pressed()[0]:
                 myMouseX = pygame.mouse.get_pos()[0]
@@ -169,6 +172,9 @@ while running:
                 triggerButton2 = pygame.draw.rect(screen, (0,0,0), (myMouseX, myMouseY, 1, 1))
                 if triggerButton2.colliderect(rectPlayAgain):
                     start = True
+                    timerIsUp = False
+                if triggerButton2.colliderect(rectHome):
+                    gameMode = True
                     timerIsUp = False
 
             if hits > 0 and shots > 0:
