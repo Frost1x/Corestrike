@@ -27,10 +27,10 @@ resume = False
 start = False
 gameMode = False
 
-
 hits = 0
 shots = 0
 accuracy = 0
+miss = 0
 
 myTimer = pygame.USEREVENT + 1
 timerIsUp = False
@@ -105,6 +105,8 @@ while running:
                     if pygame.mouse.get_pressed()[0]:
                         shots += 1
                         hits += 0  
+                    else:
+                        miss += 1
         #Resume
         keys = pygame.key.get_pressed()
         if keys[pygame.K_ESCAPE]:
@@ -192,7 +194,14 @@ while running:
             accuracyRect = accuracyTextSurface.get_rect() 
             accuracyRect.center = (370, 220)
 
+            hitSurfaceFont = pygame.font.SysFont("Arial", 36)
+            hitTextSurface = hitSurfaceFont.render("Hit: " + str(int(hits)), True, (255, 0, 0))
+            hitRect = hitTextSurface.get_rect()
+            hitRect.center = (370, 180)
+
+
             screen.blit(accuracyTextSurface, accuracyRect)
+            screen.blit(hitTextSurface, hitRect)
     particles.draw(screen)
     pygame.display.flip()      
     pygame.display.update()
