@@ -120,7 +120,7 @@ while running:
                     resume = False
         #Start
         if start == False:
-            screen.fill((0,0, 0))
+            #screen.fill((0,0, 0))
 
             logo = pygame.transform.scale(pygame.image.load("Aim train logo.png"), (100, 100))
             rectForLogo = pygame.Rect(300, 50, 100, 100)   
