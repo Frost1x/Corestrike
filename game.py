@@ -12,6 +12,7 @@ while running:
             running = False
         play = Menu(screen)
         play.draw()
+        play.isClick()
     pygame.display.flip()      
     pygame.display.update()
 pygame.quit()

@@ -13,5 +13,10 @@ class Menu:
         self.screen.blit(self.logo, self.rectForLogo)
         self.screen.blit(self.playLogo, self.rectForPlayLogo)
 
-    def isClick():
-        pass
+    def isClick(self):
+        myMouseX = pygame.mouse.get_pos()[0]
+        myMouseY = pygame.mouse.get_pos()[1]
+        if pygame.mouse.get_pressed()[0]:
+            triggerButton1 = pygame.draw.rect(self.screen, (0,0,0), (myMouseX, myMouseY, 1,1))
+            if triggerButton1.colliderect(self.rectForPlayLogo):
+                print("True")
