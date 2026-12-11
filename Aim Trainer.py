@@ -66,7 +66,7 @@ while running:
                 screen.fill((0,0, 255))
                 targetRect = pygame.draw.rect(screen,(255, 0, 0), (x, y, 50, 50))
 
-                if shotsOnFire == True:
+                if shotsOnFire == True: #FLICK gamemode
                     shotRect = pygame.draw.rect(screen, (0, 0, 255), (myMouseX, myMouseY, 1, 1))
                     if targetRect.colliderect(shotRect):
                         crosshair_cursor_strings = (   
@@ -122,7 +122,7 @@ while running:
                     resume = False
         #Start
         if start == False:
-            screen.fill((0,0, 0))
+            #screen.fill((0,0, 0))
 
             logo = pygame.transform.scale(pygame.image.load("Aim train logo.png"), (100, 100))
             rectForLogo = pygame.Rect(300, 50, 100, 100)   
@@ -162,8 +162,11 @@ while running:
             shotsOnFire = False
             screen.fill((0, 0, 0))
             playAgain = pygame.transform.scale(pygame.image.load("play again.png"), (100, 50))
+            home = pygame.transform.scale(pygame.image.load("homebutton.png"), (100, 50))
             rectPlayAgain = pygame.Rect(320, 270, 100, 50)
+            rectHome = pygame.Rect(320, 330, 100, 50)
             screen.blit(playAgain, rectPlayAgain)
+            screen.blit(home ,rectHome)
 
             if pygame.mouse.get_pressed()[0]:
                 myMouseX = pygame.mouse.get_pos()[0]
@@ -171,6 +174,9 @@ while running:
                 triggerButton2 = pygame.draw.rect(screen, (0,0,0), (myMouseX, myMouseY, 1, 1))
                 if triggerButton2.colliderect(rectPlayAgain):
                     start = True
+                    timerIsUp = False
+                if triggerButton2.colliderect(rectHome):
+                    gameMode = True
                     timerIsUp = False
 
             if hits > 0 and shots > 0:
