@@ -1,5 +1,5 @@
 import pygame
-
+from flickMode import flick
 class GameMode:
     def __init__(self, screen):
         self.screen = screen
@@ -19,4 +19,6 @@ class GameMode:
         if pygame.mouse.get_pressed()[0]:
             triggerButton1 = pygame.draw.rect(self.screen, (0,0,0), (myMouseX, myMouseY, 1,1))
             if triggerButton1.colliderect(self.rectForFlickLogo):
-                print("True")
+                #call flickMode
+                modeFlick = flick(self.screen)
+                modeFlick.playFlick()
