@@ -1,6 +1,7 @@
 import pygame
 from menu import Menu
 from gameMode import GameMode
+from flickMode import flick
 
 running = True
 gameMode = False
@@ -21,7 +22,10 @@ while running:
                 gameMode = True
         elif gameMode == True:
             playGame = GameMode(screen)
-            playGame.gameMode()
+            if playGame.flickMode() == True:
+                modeFlick = flick(screen)
+                modeFlick.playFlick()
+                gameMode = False
             playGame.drawGameMode()
 
     pygame.display.flip()      

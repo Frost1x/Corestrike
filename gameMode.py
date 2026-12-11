@@ -12,13 +12,11 @@ class GameMode:
         self.screen.blit(self.logo, self.rectForLogo)
         self.screen.blit(self.flickLogo, self.rectForFlickLogo)
 
-    def gameMode(self):
+    def flickMode(self):
         self.screen.fill((0,0, 0))
         myMouseX = pygame.mouse.get_pos()[0]
         myMouseY = pygame.mouse.get_pos()[1]
         if pygame.mouse.get_pressed()[0]:
             triggerButton1 = pygame.draw.rect(self.screen, (0,0,0), (myMouseX, myMouseY, 1,1))
             if triggerButton1.colliderect(self.rectForFlickLogo):
-                #call flickMode
-                modeFlick = flick(self.screen)
-                modeFlick.playFlick()
+                return True
