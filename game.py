@@ -5,6 +5,7 @@ from flickMode import flick
 
 running = True
 gameMode = False
+gameHaveNotStart = False
 screen = pygame.display.set_mode((800, 600))
 pygame.display.set_caption("Corestrike")
 pygame.init()
@@ -26,7 +27,8 @@ while running:
                 modeFlick = flick(screen)
                 modeFlick.playFlick()
                 gameMode = False
-            playGame.drawGameMode()
+            if gameMode == True:
+                playGame.drawGameMode()
 
     pygame.display.flip()      
     pygame.display.update()
