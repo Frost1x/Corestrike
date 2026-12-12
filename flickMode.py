@@ -30,6 +30,7 @@ class flick:
 
         self.screen.fill((0, 0, 255))
         targetRect = pygame.draw.rect(self.screen,(255, 0, 0), (self.x, self.y, 50, 50))
+        
         if self.shotsOnFire == True:
             shotRect = pygame.draw.rect(self.screen, (0, 0, 255), (self.myMouseX, self.myMouseY, 1, 1))
             if targetRect.colliderect(shotRect):
@@ -44,7 +45,6 @@ class flick:
                 self.hits += 0
             else:
                 self.miss += 1 
-
 
 # shotRect = pygame.draw.rect(screen, (0, 0, 255), (myMouseX, myMouseY, 1, 1))
 #                     if targetRect.colliderect(shotRect):

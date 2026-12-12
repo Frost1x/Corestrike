@@ -1,5 +1,5 @@
 import pygame
-from flickMode import flick
+#from flickMode import flick
 class GameMode:
     def __init__(self, screen):
         self.screen = screen
@@ -10,9 +10,14 @@ class GameMode:
 
     def drawGameMode(self):
         self.screen.blit(self.logo, self.rectForLogo)
+        #self.screen.blit(self.flickLogo, self.rectForFlickLogo)
+
+    def drawFlickMode(self):
+        # self.screen.fill((0,0, 0))
+        self.screen.blit(self.logo, self.rectForLogo)
         self.screen.blit(self.flickLogo, self.rectForFlickLogo)
 
-    def flickMode(self):
+    def isFlickModeClick(self):
         self.screen.fill((0,0, 0))
         myMouseX = pygame.mouse.get_pos()[0]
         myMouseY = pygame.mouse.get_pos()[1]
