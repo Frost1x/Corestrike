@@ -15,9 +15,6 @@ modeFlick = flick(screen)
 play = Menu(screen)
 playGame = GameMode(screen)
 
-currentShots = 0
-currentHits = 0
-currentMiss = 0
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -35,14 +32,11 @@ while running:
         playGame.drawFlickMode()
         if gameStart == True:
             if modeFlick.playFlick() == True:
-                gameOverScene = gameover(screen)
+                gameOverScene = gameover(screen, modeFlick.getShots(), modeFlick.getHits(), modeFlick.getMiss())
                 if gameOverScene.checkReturnHomeOrPlayAgain() == True:
                     modeFlick = flick(screen)
                     modeFlick.playFlick()
                 elif gameOverScene.checkReturnHomeOrPlayAgain() == False:
-                    currentShots = modeFlick.getShots()
-                    currentHits = modeFlick.getHits()
-                    currentMiss = modeFlick.getMiss()
                     gameMode = False
                     gameStart = False
                     modeFlick = flick(screen)
@@ -51,5 +45,3 @@ while running:
     pygame.display.flip()      
     pygame.display.update()
 pygame.quit()
-
-

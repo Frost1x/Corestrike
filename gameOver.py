@@ -1,7 +1,7 @@
 import pygame
 
 class gameover:
-    def __init__(self, screen):
+    def __init__(self, screen, currentShots, currentHits, currentMiss):
         self.screen = screen
         self.playAgain = pygame.transform.scale(pygame.image.load("play again.png"), (100, 50))
         self.home = pygame.transform.scale(pygame.image.load("homebutton.png"), (100, 50))
@@ -9,11 +9,19 @@ class gameover:
         self.rectHome = pygame.Rect(320, 330, 100, 50)
         self.myMouseX = pygame.mouse.get_pos()[0]
         self.myMouseY = pygame.mouse.get_pos()[1]
-        
+        self.shots = currentShots
+        self.hits = currentHits
+        self.miss = currentMiss
+        self.hitSurfaceFont = pygame.font.SysFont("Arial", 36)
+        self.hitTextSurface = self.hitSurfaceFont.render("Hit: " + str(int(self.hits)), True, (255, 0, 0))
+        self.hitRect = self.hitTextSurface.get_rect()
+        self.hitRect.center = (370, 180)
+
     def drawGameOver(self):
         self.screen.blit(self.playAgain, self.rectPlayAgain)
         self.screen.blit(self.home, self.rectHome)
-
+        self.screen.blit(self.hitTextSurface, self.hitRect)
+ 
     def checkReturnHomeOrPlayAgain(self):
         self.screen.fill((0, 0, 0))
         if pygame.mouse.get_pressed()[0]:
