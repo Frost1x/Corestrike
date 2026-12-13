@@ -1,7 +1,6 @@
 import pygame
 
 class Menu:
-
     def __init__(self, screen):
         self.screen = screen
         self.logo = pygame.transform.scale(pygame.image.load("Aim train logo.png"), (100, 100))

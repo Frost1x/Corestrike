@@ -1,4 +1,5 @@
 import pygame
+from time import time
 import random
 
 class flick:
@@ -12,15 +13,16 @@ class flick:
         self.myMouseX = pygame.mouse.get_pos()[0]
         self.myMouseY = pygame.mouse.get_pos()[1]
         self.shotsOnFire = False
+        self.startTime = time()
 
     def getShots(self):
-        pass 
+        return self.shots
 
     def getHits(self):
-        pass
+        return self.hits
 
     def getMiss(self):
-        pass 
+        return self.miss
     
     def playFlick(self):
         if pygame.mouse.get_pressed()[0]:
@@ -45,6 +47,14 @@ class flick:
                 self.hits += 0
             else:
                 self.miss += 1 
+       
+            currentTime = time()
+            elapsedTime = currentTime - self.startTime
+
+            if elapsedTime >= 60:
+                return True
+
+
 
 # shotRect = pygame.draw.rect(screen, (0, 0, 255), (myMouseX, myMouseY, 1, 1))
 #                     if targetRect.colliderect(shotRect):
