@@ -3,17 +3,18 @@ from menu import Menu
 from gameMode import GameMode
 from flickMode import flick
 from gameOver import gameover
-
+from setting import Settings
 running = True
 gameMode = False
 gameStart = False
-
+gameSetting = False 
 screen = pygame.display.set_mode((800, 600))
 pygame.display.set_caption("Corestrike")
 pygame.init()
 modeFlick = flick(screen)
 play = Menu(screen)
 playGame = GameMode(screen)
+displaySetting = Settings(screen)
 
 while running:
     for event in pygame.event.get():
@@ -25,6 +26,9 @@ while running:
         play.isClick()
         if play.isClick() == True:
             gameMode = True
+        elif play.isSettingsClick() == True:
+            displaySetting.displaySettings()
+            gameSetting = True 
     elif gameMode == True:
         playGame.drawGameMode()
         if playGame.isFlickModeClick() == True:

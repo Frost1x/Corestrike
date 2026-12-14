@@ -12,6 +12,10 @@ class gameover:
         self.shots = currentShots
         self.hits = currentHits
         self.miss = currentMiss
+        self.accuracySurfaceFont = pygame.font.SysFont("Arial", 36)
+        self.accuracyTextSurface = self.accuracySurfaceFont.render("Accuracy: " + str(int(float((self.hits / self.shots) * 100))) + "%", True, (255, 0, 0))
+        self.accuracyRect = self.accuracyTextSurface.get_rect()
+        self.accuracyRect.center = (370, 220)
         self.hitSurfaceFont = pygame.font.SysFont("Arial", 36)
         self.hitTextSurface = self.hitSurfaceFont.render("Hit: " + str(int(self.hits)), True, (255, 0, 0))
         self.hitRect = self.hitTextSurface.get_rect()
@@ -20,6 +24,7 @@ class gameover:
     def drawGameOver(self):
         self.screen.blit(self.playAgain, self.rectPlayAgain)
         self.screen.blit(self.home, self.rectHome)
+        self.screen.blit(self.accuracyTextSurface, self.accuracyRect)
         self.screen.blit(self.hitTextSurface, self.hitRect)
  
     def checkReturnHomeOrPlayAgain(self):
