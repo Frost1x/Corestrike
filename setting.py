@@ -1,19 +1,22 @@
 import pygame 
-import pygame_menu as pm
+
 
 class Settings:
     def __init__(self, screen):
         self.screen = screen
-        self.graphics = [("Low", "low"), ("Medium", "medium"), ("High", "high"), ("Ultra High", "ultra high")]
-        self.graphicsLevel = "low"
+        self.graphicsQualityFont = pygame.font.SysFont("Arial", 36)
+        self.graphicsTextSurface = self.graphicsQualityFont.render("Display Settings", True,(255, 255, 255))
+        self.graphicsRect = self.graphicsTextSurface.get_rect()
+        self.graphicsRect.center = (120, 50)
 
-    def setGraphics(self, value, graphics):
-        self.graphicsLevel = value[1]
 
+    def drawSettings(self):
+        self.screen.blit(self.graphicsTextSurface, self.graphicsRect)
+    
     def displaySettings(self):
-        WIDTH, HEIGHT = 800, 600
-        settings = pm.Menu(title="Settings", width=WIDTH, height=HEIGHT, theme=pm.themes.THEME_GREEN)
-        settings.add.dropselect(title = "Graphics Level", items=self.graphics, dropselect_id="graphics level", default=0, onchange=self.setGraphics)
-        settings.add.button(title="Return To Main Menu",  action=pm.events.BACK, align=pm.locals.ALIGN_CENTER)
-        settings.mainloop(self.screen)
+        self.screen.fill((17, 24, 39))
+        
+
+        
+
 

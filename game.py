@@ -15,20 +15,23 @@ modeFlick = flick(screen)
 play = Menu(screen)
 playGame = GameMode(screen)
 displaySetting = Settings(screen)
-
+clock = pygame.time.Clock()
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-
+    clock.tick(60)
     if gameMode == False:
         play.draw()
         play.isClick()
         if play.isClick() == True:
             gameMode = True
         elif play.isSettingsClick() == True:
-            displaySetting.displaySettings()
             gameSetting = True 
+            displaySetting.displaySettings()
+            displaySetting.drawSettings()
+    # elif gameSetting == True:  
+    #     displaySetting.displaySettings()
     elif gameMode == True:
         playGame.drawGameMode()
         if playGame.isFlickModeClick() == True:
