@@ -21,17 +21,16 @@ while running:
         if event.type == pygame.QUIT:
             running = False
     clock.tick(60)
-    if gameMode == False:
+    if gameSetting == True:
+        displaySetting.displaySettings()
+        displaySetting.drawSettings()
+    elif gameMode == False:
         play.draw()
         play.isClick()
         if play.isClick() == True:
             gameMode = True
         elif play.isSettingsClick() == True:
             gameSetting = True 
-            displaySetting.displaySettings()
-            displaySetting.drawSettings()
-    # elif gameSetting == True:  
-    #     displaySetting.displaySettings()
     elif gameMode == True:
         playGame.drawGameMode()
         if playGame.isFlickModeClick() == True:
