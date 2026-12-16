@@ -20,10 +20,11 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-    clock.tick(60)
+    fps = clock.tick(60)
     if gameSetting == True:
         displaySetting.displaySettings()
-        displaySetting.drawSettings()
+        if displaySetting.drawSettings() == True:
+            fps = clock.tick(120)
     elif gameMode == False:
         play.draw()
         play.isClick()

@@ -28,7 +28,7 @@ class Settings:
         demoRect = pygame.draw.rect(self.screen,(0, 0, 255), (self.myMouseX, self.myMouseY, 1, 1))
         targetRect = pygame.draw.rect(self.screen,(255, 0, 0), (40, 50, 50, 50))
         if demoRect.colliderect(targetRect):
-            print("true")
+            return True 
 
         
 
