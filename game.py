@@ -24,8 +24,20 @@ while running:
     if gameSetting == True:
         displaySetting.displaySettings()
         displaySetting.drawSettings()
-        if displaySetting.get120Fps() == True:
+        if displaySetting.get30Fps() == True:
+            fps = clock.tick(30)
+        elif displaySetting.get60Fps() == True:
+            fps = clock.tick(60)
+        elif displaySetting.get120Fps() == True:
             fps = clock.tick(120)
+        elif displaySetting.get144Fps() == True:
+            fps = clock.tick(144)
+        elif displaySetting.get165Fps() == True:
+            fps = clock.tick(165)
+        elif displaySetting.get240Fps() == True:
+            fps = clock.tick(240)
+        elif displaySetting.getUnlimitedFps() == True:
+            fps = clock.tick()
     elif gameMode == False:
         play.draw()
         play.isClick()

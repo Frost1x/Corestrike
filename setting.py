@@ -7,46 +7,91 @@ class Settings:
         self.displayTextSurface = self.displayFont.render("Display", True,(255, 255, 255))
         self.displayRect = self.displayTextSurface.get_rect()
         self.displayRect.center = (70, 50)
-
         self.fpsFont = pygame.font.SysFont("Arial", 20)
         self.fpsTextSurface = self.fpsFont.render("FPS Limit", True, (255, 255, 255))
         self.fpsRect = self.fpsTextSurface.get_rect()
         self.fpsRect.center = (70, 90)
-
+        self.fps30Logo = pygame.transform.scale(pygame.image.load("30fpsbutton.png"), (100, 50))
+        self.rectForfps30Logo = pygame.Rect(120, 80, 100, 50)
+        self.fps60Logo = pygame.transform.scale(pygame.image.load("60fpsbutton.png"), (100, 50))
+        self.rectForfps60Logo = pygame.Rect(250, 80, 100, 50)
+        self.fps120Logo = pygame.transform.scale(pygame.image.load("120fpsbutton.png"), (100, 50))
+        self.rectForfps120Logo = pygame.Rect(380, 80, 100, 50)
+        self.fps144Logo = pygame.transform.scale(pygame.image.load("144fpsbutton.png"), (100, 50))
+        self.rectForfps144Logo = pygame.Rect(510, 80, 100, 50)
+        self.fps165Logo = pygame.transform.scale(pygame.image.load("165fpsbutton.png"), (100, 50))
+        self.rectForfps165Logo = pygame.Rect(640, 80, 100, 50)
+        self.fps240Logo = pygame.transform.scale(pygame.image.load("240fpsbutton.png"), (100, 50))
+        self.rectForfps240Logo = (120, 150, 100, 50)
+        self.fpsUnlimitedLogo = pygame.transform.scale(pygame.image.load("unlimitedfpsbutton.png"), (100, 50))
+        self.rectForUnlimitedLogo = pygame.Rect(251, 150, 100, 50)
         self.myMouseX = pygame.mouse.get_pos()[0]
         self.myMouseY = pygame.mouse.get_pos()[1]
+        
        
     
     def drawSettings(self):
         self.screen.blit(self.displayTextSurface, self.displayRect)
         self.screen.blit(self.fpsTextSurface, self.fpsRect)
+        self.screen.blit(self.fps30Logo, self.rectForfps30Logo)
+        self.screen.blit(self.fps60Logo, self.rectForfps60Logo)
+        self.screen.blit(self.fps120Logo, self.rectForfps120Logo)
+        self.screen.blit(self.fps144Logo, self.rectForfps144Logo)
+        self.screen.blit(self.fps165Logo, self.rectForfps165Logo)
+        self.screen.blit(self.fps240Logo, self.rectForfps240Logo)
+        self.screen.blit(self.fpsUnlimitedLogo, self.rectForUnlimitedLogo)
 
     def displaySettings(self):
         self.screen.fill((17, 24, 39))
 
     def get30Fps(self):
-        pass 
-
+        self.myMouseX = pygame.mouse.get_pos()[0]
+        self.myMouseY = pygame.mouse.get_pos()[1]
+        triggerButton = pygame.draw.rect(self.screen, (0, 0, 255), (self.myMouseX, self.myMouseY, 1, 1))
+        if triggerButton.colliderect(self.rectForfps30Logo):
+            return True 
+        
     def get60Fps(self):
-        pass 
-
+        self.myMouseX = pygame.mouse.get_pos()[0]
+        self.myMouseY = pygame.mouse.get_pos()[1]
+        triggerButton = pygame.draw.rect(self.screen, (0, 0, 255), (self.myMouseX, self.myMouseY, 1, 1))
+        if triggerButton.colliderect(self.rectForfps60Logo):
+            return True 
+        
     def get120Fps(self):
         self.myMouseX = pygame.mouse.get_pos()[0]
         self.myMouseY = pygame.mouse.get_pos()[1]
-        demoRect = pygame.draw.rect(self.screen,(0, 0, 255), (self.myMouseX, self.myMouseY, 1, 1))
-        targetRect = pygame.draw.rect(self.screen,(55, 65, 81), (40, 50, 50, 50))
-        if demoRect.colliderect(targetRect):
+        triggerButton = pygame.draw.rect(self.screen, (0, 0, 255), (self.myMouseX, self.myMouseY, 1, 1))
+        if triggerButton.colliderect(self.rectForfps120Logo):
             return True
 
     def get144Fps(self):
-        pass 
+        self.myMouseX = pygame.mouse.get_pos()[0]
+        self.myMouseY = pygame.mouse.get_pos()[1]
+        triggerButton = pygame.draw.rect(self.screen, (0, 0, 255), (self.myMouseX, self.myMouseY, 1, 1))
+        if triggerButton.colliderect(self.rectForfps144Logo):
+            return True 
 
     def get165Fps(self):
-        pass 
+        self.myMouseX = pygame.mouse.get_pos()[0]
+        self.myMouseY = pygame.mouse.get_pos()[1]
+        triggerButton = pygame.draw.rect(self.screen, (0, 0, 255), (self.myMouseX, self.myMouseY, 1, 1))
+        if triggerButton.colliderect(self.rectForfps165Logo):
+            return True
 
     def get240Fps(self):
-        pass 
+        self.myMouseX = pygame.mouse.get_pos()[0]
+        self.myMouseY = pygame.mouse.get_pos()[1]
+        triggerButton = pygame.draw.rect(self.screen, (0, 0, 255), (self.myMouseX, self.myMouseY, 1, 1))
+        if triggerButton.colliderect(self.rectForfps240Logo):
+            return True
 
     def getUnlimitedFps(self):
-        pass 
+        self.myMouseX = pygame.mouse.get_pos()[0]
+        self.myMouseY = pygame.mouse.get_pos()[1]
+        triggerButton = pygame.draw.rect(self.screen, (0, 0, 255), (self.myMouseX, self.myMouseY, 1, 1))
+        if triggerButton.colliderect(self.rectForUnlimitedLogo):
+            return True 
 
+    def getMouseSens(self):
+        pass 
