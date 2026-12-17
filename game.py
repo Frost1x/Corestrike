@@ -23,7 +23,8 @@ while running:
     fps = clock.tick(60)
     if gameSetting == True:
         displaySetting.displaySettings()
-        if displaySetting.drawSettings() == True:
+        displaySetting.drawSettings()
+        if displaySetting.get120Fps() == True:
             fps = clock.tick(120)
     elif gameMode == False:
         play.draw()
