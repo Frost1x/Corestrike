@@ -22,11 +22,11 @@ while running:
             running = False
     fps = clock.tick(60)
     if gameSetting == True:
-        displaySetting.testing()
-        displaySetting.getMouseSens()
         displaySetting.displaySettings()
         displaySetting.drawSettings()
-        if displaySetting.get30Fps() == True:
+        if displaySetting.getFpsOn() == True:
+            print(fps)
+        elif displaySetting.get30Fps() == True:
             fps = clock.tick(30)
         elif displaySetting.get60Fps() == True:
             fps = clock.tick(60)

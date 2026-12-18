@@ -25,12 +25,17 @@ class Settings:
         self.rectForfps240Logo = (120, 150, 100, 50)
         self.fpsUnlimitedLogo = pygame.transform.scale(pygame.image.load("unlimitedfpsbutton.png"), (100, 50))
         self.rectForUnlimitedLogo = pygame.Rect(251, 150, 100, 50)
+        self.fpsOnFont = pygame.font.SysFont("Arial", 20)
+        self.fpsOnFontTextSurface = self.fpsFont.render("FPS", True, (255, 255, 255))
+        self.fpsOnRect = self.fpsOnFontTextSurface.get_rect()
+        self.fpsOnRect = (35, 220)
+        self.onLogo = pygame.transform.scale(pygame.image.load("on.png"), (100, 50))
+        self.rectForOnLogo = pygame.Rect(100, 220, 100, 50)
+        self.offLogo = pygame.transform.scale(pygame.image.load("off.png"), (100, 50))
+        self.rectForOffLogo = pygame.Rect(230, 220, 100, 50)
         self.myMouseX = pygame.mouse.get_pos()[0]
         self.myMouseY = pygame.mouse.get_pos()[1]
-        self.mouseSensitivity = 1.0
-        self.minSensitivity = 0.1 
-        self.maxSensitivity = 5.0
-    
+
     def drawSettings(self):
         self.screen.blit(self.displayTextSurface, self.displayRect)
         self.screen.blit(self.fpsTextSurface, self.fpsRect)
@@ -41,6 +46,9 @@ class Settings:
         self.screen.blit(self.fps165Logo, self.rectForfps165Logo)
         self.screen.blit(self.fps240Logo, self.rectForfps240Logo)
         self.screen.blit(self.fpsUnlimitedLogo, self.rectForUnlimitedLogo)
+        self.screen.blit(self.fpsOnFontTextSurface, self.fpsOnRect)
+        self.screen.blit(self.onLogo, self.rectForOnLogo)
+        self.screen.blit(self.offLogo, self.rectForOffLogo)
 
     def displaySettings(self):
         self.screen.fill((17, 24, 39))
@@ -94,8 +102,9 @@ class Settings:
         if triggerButton.colliderect(self.rectForUnlimitedLogo):
             return True 
 
-    def getMouseSens(self):
-        dx, dy = pygame.mouse.get_rel()
-        dx = dx * self.mouseSensitivity
-        dy = dy * self.mouseSensitivity
-        return dx, dy
+    def getFpsOn(self):
+        self.myMouseX = pygame.mouse.get_pos()[0]
+        self.myMouseY = pygame.mouse.get_pos()[1]
+        triggerButton = pygame.draw.rect(self.screen, (0, 0, 255), (self.myMouseX, self.myMouseY, 1, 1))
+        if triggerButton.colliderect(self.rectForOnLogo):
+            return True 
