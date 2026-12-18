@@ -27,8 +27,9 @@ class Settings:
         self.rectForUnlimitedLogo = pygame.Rect(251, 150, 100, 50)
         self.myMouseX = pygame.mouse.get_pos()[0]
         self.myMouseY = pygame.mouse.get_pos()[1]
-        
-       
+        self.mouseSensitivity = 1.0
+        self.minSensitivity = 0.1 
+        self.maxSensitivity = 5.0
     
     def drawSettings(self):
         self.screen.blit(self.displayTextSurface, self.displayRect)
@@ -94,4 +95,7 @@ class Settings:
             return True 
 
     def getMouseSens(self):
-        pass 
+        dx, dy = pygame.mouse.get_rel()
+        dx = dx * self.mouseSensitivity
+        dy = dy * self.mouseSensitivity
+        return dx, dy
