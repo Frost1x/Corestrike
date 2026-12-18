@@ -25,7 +25,7 @@ while running:
         displaySetting.displaySettings()
         displaySetting.drawSettings()
         if displaySetting.getFpsOn() == True:
-            print(fps)
+            displaySetting.displayFps(fps)
         elif displaySetting.get30Fps() == True:
             fps = clock.tick(30)
         elif displaySetting.get60Fps() == True:

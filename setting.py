@@ -108,3 +108,9 @@ class Settings:
         triggerButton = pygame.draw.rect(self.screen, (0, 0, 255), (self.myMouseX, self.myMouseY, 1, 1))
         if triggerButton.colliderect(self.rectForOnLogo):
             return True 
+
+    def displayFps(self, frames):
+        font = pygame.font.SysFont("Arial", 24)
+        fpsText = f"FPS: {int(frames)}"
+        fpsSurface = font.render(fpsText, True, (0, 255, 0))
+        self.screen.blit(fpsSurface, (10, 10))
