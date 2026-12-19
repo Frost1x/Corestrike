@@ -8,6 +8,7 @@ running = True
 gameMode = False
 gameStart = False
 gameSetting = False 
+fpsOn = False
 screen = pygame.display.set_mode((800, 600))
 pygame.display.set_caption("Corestrike")
 pygame.init()
@@ -25,6 +26,8 @@ while running:
         displaySetting.displaySettings()
         displaySetting.drawSettings()
         if displaySetting.getFpsOn() == True:
+            fpsOn = True
+        elif fpsOn == True:
             displaySetting.displayFps(fps)
         elif displaySetting.get30Fps() == True:
             fps = clock.tick(30)
