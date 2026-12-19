@@ -25,7 +25,7 @@ while running:
     if gameSetting == True:
         displaySetting.displaySettings()
         displaySetting.drawSettings()
-        if displaySetting.getFpsOn() == True:
+        if displaySetting.getFpsOn() == True and fpsOn == False:
             fpsOn = True
         elif fpsOn == True:
             displaySetting.displayFps(fps)
