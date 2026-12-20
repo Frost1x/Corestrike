@@ -10,10 +10,8 @@ class GameMode:
 
     def drawGameMode(self):
         self.screen.blit(self.logo, self.rectForLogo)
-        #self.screen.blit(self.flickLogo, self.rectForFlickLogo)
 
     def drawFlickMode(self):
-        # self.screen.fill((0,0, 0))
         self.screen.blit(self.logo, self.rectForLogo)
         self.screen.blit(self.flickLogo, self.rectForFlickLogo)
 
