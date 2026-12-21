@@ -8,6 +8,7 @@ class flick:
         self.shots = 0
         self.hits = 0
         self.miss = 0
+        self.accuracy = 0
         self.x = random.randint(200, 500)
         self.y = random.randint(200, 500)
         self.myMouseX = pygame.mouse.get_pos()[0]
@@ -23,6 +24,10 @@ class flick:
 
     def getMiss(self):
         return self.miss
+
+    def getAccuracy(self):
+        self.accuracy = int(float((self.hits / self.shots) * 100))
+        return self.accuracy
     
     def playFlick(self):
         if pygame.mouse.get_pressed()[0]:
