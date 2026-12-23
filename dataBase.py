@@ -5,32 +5,46 @@ cur = con.cursor()
 
 cur.execute("CREATE TABLE IF NOT EXISTS player(hits, accuracy)")
 
-# highestScore = 0 
-# for row in cur.execute("SELECT hits FROM player"):
-#     highestScore = row[0]
+highestScore = 0 
+for row in cur.execute("SELECT hits FROM player"):
+    highestScore = row[0]
 
-# class database:
-#     def __init__(self, currentShots, currentAccuracy):
-#         self.shots = currentShots 
-#         self.accuracy = currentAccuracy
+highestAccuracy = 0 
+for row in cur.execute("SEELCT accuracy FROM player"):
+    highestAccuracy = row[0]
 
-#     def saveHighest(self):
-#         if self.shots > highestScore:
-#             cur.execute("DELETE FROM player WHERE hits = ?", (highestScore,))
-#             con.commit()
-#             cur.execute(
-#                 "INSERT INTO player VALUES (?, ?)",
-#                 (self.shots, self.accuracy)
-#             ) 
-#             con.commit()
+class database:
+    def __init__(self, currentHits, currentAccuracy):
+        self.hits = currentHits 
+        self.accuracy = currentAccuracy
 
-#     def getHighestShots(self):
-#         for row in cur.execute("SELECT hits FROM player"):
-#             print("Highest Score: " + str(row[0]))
-#         #con.close()
+    def saveHighestHits(self):
+        if self.hits > highestScore:
+            cur.execute("DELETE FROM player WHERE hits = ?", (highestScore,))
+            con.commit()
+            cur.execute(
+                "INSERT INTO player VALUES (?, ?)",
+                (self.hits, self.accuracy)
+            ) 
+            con.commit()
 
-#     def getHighestAccuracy(self):
-#         pass
+    def saveHighestAccuracy(self):
+        if self.accuracy > highestAccuracy:
+            cur.execute("DELETE FROM player WHERE accuracy = ?", (highestAccuracy,))
+            con.commit()
+            cur.execute(
+                "INSERT INTO player VALUES (?, ?)",
+                (self.hits, self.accuracy)
+            )
+            con.commit()
+
+    def getHighestHits(self):
+        for row in cur.execute("SELECT hits FROM player"):
+            print("Highest Score: " + str(row[0]))
+        
+    def getHighestAccuracy(self):
+        for row in cur.execute("SELECT accuracy FROM player"):
+            print("Highest Accuracy: " + str(row[1]))
 
 
 # userHits = int(input("Enter hits: "))

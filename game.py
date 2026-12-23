@@ -4,7 +4,7 @@ from gameMode import GameMode
 from flickMode import flick
 from gameOver import gameover
 from setting import Settings
-#from dataBase import database
+from dataBase import database
 running = True
 gameMode = False
 gameStart = False
@@ -60,10 +60,9 @@ while running:
         playGame.drawFlickMode()
         if gameStart == True:
             if modeFlick.playFlick() == True:
-                print(modeFlick.getShots())
-                # db = database(modeFlick.getShots(), modeFlick.getAccuracy())
-                # db.saveHighest()
-                # db.getHighestShots()
+                db = database(modeFlick.getHits(), modeFlick.getAccuracy())
+                db.saveHighestHits()
+                db.getHighestHits()
                 gameOverScene = gameover(screen, modeFlick.getShots(), modeFlick.getHits(), modeFlick.getMiss())
                 if gameOverScene.checkReturnHomeOrPlayAgain() == True:
                     modeFlick = flick(screen)
