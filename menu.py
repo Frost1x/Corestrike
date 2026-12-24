@@ -30,4 +30,9 @@ class Menu:
             triggerButton = pygame.draw.rect(self.screen, (0,0,0), (myMouseX, myMouseY, 1,1))
             if triggerButton.colliderect(self.rectForSettingsLogo):
                 return True 
-            
+
+    def isStatsClick(self):
+        myMouseX = pygame.mouse.get_pos()[0]
+        myMouseY = pygame.mouse.get_pos()[1]
+        if pygame.mouse.get_pressed()[0]:
+            pass 

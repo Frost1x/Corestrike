@@ -10,7 +10,7 @@ for row in cur.execute("SELECT hits FROM player"):
     highestScore = row[0]
 
 highestAccuracy = 0 
-for row in cur.execute("SEELCT accuracy FROM player"):
+for row in cur.execute("SELECT accuracy FROM player"):
     highestAccuracy = row[0]
 
 class database:
@@ -44,7 +44,7 @@ class database:
         
     def getHighestAccuracy(self):
         for row in cur.execute("SELECT accuracy FROM player"):
-            print("Highest Accuracy: " + str(row[1]))
+            print("Highest Accuracy: " + str(row[0]))
 
 
 # userHits = int(input("Enter hits: "))

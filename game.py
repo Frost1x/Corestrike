@@ -62,7 +62,7 @@ while running:
             if modeFlick.playFlick() == True:
                 db = database(modeFlick.getHits(), modeFlick.getAccuracy())
                 db.saveHighestHits()
-                db.getHighestHits()
+                db.saveHighestAccuracy()
                 gameOverScene = gameover(screen, modeFlick.getShots(), modeFlick.getHits(), modeFlick.getMiss())
                 if gameOverScene.checkReturnHomeOrPlayAgain() == True:
                     modeFlick = flick(screen)
