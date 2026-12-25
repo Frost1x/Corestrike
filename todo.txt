@@ -1,0 +1,68 @@
+Corestrike development tracker
+
+0/25 done
+1. Database and data collection
+
+Essential
+
+Redesign SQLite database to store individual gameplay sessions
+
+Save hits, misses, shots, accuracy, and timestamps
+
+Track average and best reaction times
+
+Implement session history retrieval using SQL
+
+Separate personal records from individual session records
+2. Data analytics
+
+Essential
+
+Learn and integrate Pandas
+
+Calculate average accuracy across sessions
+
+Calculate average reaction time
+
+Identify performance trends across sessions
+
+Compare current performance against previous sessions
+3. Dashboard and visualization
+
+High
+
+Build a dedicated statistics dashboard
+
+Display total games played and average accuracy
+
+Create graphs showing accuracy over time
+
+Visualize reaction-time trends
+
+Add filters to view individual gameplay sessions
+4. AI integration
+
+High
+
+Install and experiment with Ollama
+
+Run a local LLM on your computer
+
+Feed gameplay statistics into an AI analysis workflow
+
+Generate natural-language performance summaries
+
+Evaluate local AI versus cloud AI for privacy and performance
+5. Professional polish
+
+Medium
+
+Improve code organization and documentation
+
+Add error handling for database operations
+
+Create a GitHub repository with a detailed README
+
+Include screenshots of the application and dashboard
+
+Document project architecture and technologies used

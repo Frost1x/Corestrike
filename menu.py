@@ -9,11 +9,14 @@ class Menu:
         self.rectForPlayLogo = pygame.Rect(300, 170, 100, 50)
         self.settingsLogo = pygame.transform.scale(pygame.image.load("settingsbutton.png"), (100, 50))
         self.rectForSettingsLogo = pygame.Rect(300, 230, 100, 50)
+        self.statsLogo = pygame.transform.scale(pygame.image.load("statsbutton.png"), (100, 50))
+        self.rectForStatsLogo = pygame.Rect(300, 290, 100, 50)
 
     def draw(self):
         self.screen.blit(self.logo, self.rectForLogo)
         self.screen.blit(self.playLogo, self.rectForPlayLogo)
         self.screen.blit(self.settingsLogo, self.rectForSettingsLogo)
+        self.screen.blit(self.statsLogo, self.rectForStatsLogo)
 
     def isClick(self):
         myMouseX = pygame.mouse.get_pos()[0]
@@ -35,4 +38,6 @@ class Menu:
         myMouseX = pygame.mouse.get_pos()[0]
         myMouseY = pygame.mouse.get_pos()[1]
         if pygame.mouse.get_pressed()[0]:
-            pass 
+            triggerButton = pygame.draw.rect(self.screen, (0,0,0), (myMouseX, myMouseY, 1,1))
+            if triggerButton.colliderect(self.rectForStatsLogo):
+                return True 

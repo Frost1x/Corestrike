@@ -40,11 +40,11 @@ class database:
 
     def getHighestHits(self):
         for row in cur.execute("SELECT hits FROM player"):
-            print("Highest Score: " + str(row[0]))
+            return str(row[0])
         
     def getHighestAccuracy(self):
         for row in cur.execute("SELECT accuracy FROM player"):
-            print("Highest Accuracy: " + str(row[0]))
+            return str(row[0])
 
 
 # userHits = int(input("Enter hits: "))

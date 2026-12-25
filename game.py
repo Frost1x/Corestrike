@@ -5,10 +5,12 @@ from flickMode import flick
 from gameOver import gameover
 from setting import Settings
 from dataBase import database
+from gameStatistics import Stats 
 running = True
 gameMode = False
 gameStart = False
 gameSetting = False 
+gameStats = False 
 fpsOn = False
 screen = pygame.display.set_mode((800, 600))
 pygame.display.set_caption("Corestrike")
@@ -46,13 +48,15 @@ while running:
             fps = clock.tick(240)
         elif displaySetting.getUnlimitedFps() == True:
             fps = clock.tick()
-    elif gameMode == False:
+    elif gameMode == False and gameStats == False:
         play.draw()
         play.isClick()
         if play.isClick() == True:
             gameMode = True
         elif play.isSettingsClick() == True:
             gameSetting = True 
+        elif play.isStatsClick() == True:
+            gameStats = True
     elif gameMode == True:
         playGame.drawGameMode()
         if playGame.isFlickModeClick() == True:
@@ -73,6 +77,14 @@ while running:
                     modeFlick = flick(screen)
                 if gameMode == True:
                     gameOverScene.drawGameOver()
+    elif gameStats == True:
+        db = database(0, 0)
+        highestHits = db.getHighestHits()
+        highestAccuracy = db.getHighestAccuracy()
+        stat = Stats(screen, highestHits, highestAccuracy)
+        stat.checkReturnHome()
+        stat.drawStats()
+
     pygame.display.flip()      
     pygame.display.update()
 pygame.quit()
