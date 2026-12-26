@@ -16,7 +16,9 @@ for row in cur.execute("SELECT accuracy FROM player"):
 addSession = 0 
 try:
     for row in cur.execute("SELECT sessionID FROM player"):
-        addSession = row[0] + 1 
+        addSession = row[0] + 1
+except TypeError:
+    addSession += 1
 except sqlite3.OperationalError:
     addSession += 1 
 
@@ -27,25 +29,43 @@ class database:
         self.timeStamp = currentTimeStamp
 
     def saveGameHistory(self):
-        cur.execute("INSERT INTO player VALUES (?, ?, ?, ?)", (addSession, self.hits, self.accuracy, self.timeStamp))
+        cur.execute("""
+            INSERT INTO player (sessionID, sessionHits, sessionAccuracy, timestamp)
+            VALUES (?, ?, ?, ?)
+        """, (addSession, self.hits, self.accuracy, self.timeStamp))
         con.commit()
 
     def saveHighestHits(self):
-        if self.hits > highestScore:
+        if highestScore is None:
+            cur.execute("""
+                INSERT INTO player (hits, accuracy)
+                VALUES (?, ?)
+            """, (self.hits, self.accuracy))
+            con.commit()
+
+        elif self.hits > highestScore:
             cur.execute("DELETE FROM player WHERE hits = ?", (highestScore,))
             con.commit()
-            cur.execute(
-                "INSERT INTO player VALUES (?, ?)",
-                (self.hits, self.accuracy)
-            ) 
+
+            cur.execute("""
+                INSERT INTO player (hits, accuracy)
+                VALUES (?, ?)
+            """, (self.hits, self.accuracy))
             con.commit()
 
     def saveHighestAccuracy(self):
-        if self.accuracy > highestAccuracy:
+        if highestAccuracy is None:
+            cur.execute(
+                """INSERT INTO player (hits, accuracy)
+                VALUES (?, ?)""",
+                (self.hits, self.accuracy)
+            )
+            con.commit()  
+        elif self.accuracy > highestAccuracy:
             cur.execute("DELETE FROM player WHERE accuracy = ?", (highestAccuracy,))
             con.commit()
             cur.execute(
-                "INSERT INTO player VALUES (?, ?)",
+                """INSERT INTO player VALUES (hits, accuracy) VALUES (?, ?)""",
                 (self.hits, self.accuracy)
             )
             con.commit()
@@ -59,9 +79,10 @@ class database:
             return str(row[0])
 
     def getSessionHistory(self):
+        history = ""
         for row in cur.execute("SELECT sessionID, sessionHits, sessionAccuracy,  timestamp FROM player"):
-            return "Session" + str(row[0]) + " " + "hits " + str(row[1]) + " " + "Accuracy " + str(row[2]) + " " + str(row[3])
-
+            history += "Session " + str(row[0]) + " " + "hits " + str(row[1]) + " " + "Accuracy " + str(row[2]) + " " + str(row[3]) + "\n"
+        return history
         
 # userHits = int(input("Enter hits: "))
 # userAccuracy = int(input("Enter accuracy: "))
@@ -82,7 +103,10 @@ class database:
 #     con.commit()
 
 #DELETE
-# cur.execute("DELETE FROM player WHERE hits = ?", (6,))
+# cur.execute("DELETE FROM player WHERE hits = ?", (22,))
+# con.commit()
+
+# cur.execute("DELETE FROM player WHERE accuracy = ?", (28,))
 # con.commit()
 
 # for row in cur.execute("SELECT hits, accuracy FROM player"):
