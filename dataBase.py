@@ -3,7 +3,7 @@ con = sqlite3.connect("database.db")
 
 cur = con.cursor()
 
-cur.execute("CREATE TABLE IF NOT EXISTS player(hits, accuracy)")
+cur.execute("CREATE TABLE IF NOT EXISTS player(hits, accuracy, sessionID, sessionHits , sessionAccuracy,timestamp)")
 
 highestScore = 0 
 for row in cur.execute("SELECT hits FROM player"):
@@ -13,10 +13,22 @@ highestAccuracy = 0
 for row in cur.execute("SELECT accuracy FROM player"):
     highestAccuracy = row[0]
 
+addSession = 0 
+try:
+    for row in cur.execute("SELECT sessionID FROM player"):
+        addSession = row[0] + 1 
+except sqlite3.OperationalError:
+    addSession += 1 
+
 class database:
-    def __init__(self, currentHits, currentAccuracy):
+    def __init__(self, currentHits, currentAccuracy, currentTimeStamp):
         self.hits = currentHits 
         self.accuracy = currentAccuracy
+        self.timeStamp = currentTimeStamp
+
+    def saveGameHistory(self):
+        cur.execute("INSERT INTO player VALUES (?, ?, ?, ?)", (addSession, self.hits, self.accuracy, self.timeStamp))
+        con.commit()
 
     def saveHighestHits(self):
         if self.hits > highestScore:
@@ -46,7 +58,11 @@ class database:
         for row in cur.execute("SELECT accuracy FROM player"):
             return str(row[0])
 
+    def getSessionHistory(self):
+        for row in cur.execute("SELECT sessionID, sessionHits, sessionAccuracy,  timestamp FROM player"):
+            return "Session" + str(row[0]) + " " + "hits " + str(row[1]) + " " + "Accuracy " + str(row[2]) + " " + str(row[3])
 
+        
 # userHits = int(input("Enter hits: "))
 # userAccuracy = int(input("Enter accuracy: "))
 

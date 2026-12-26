@@ -1,4 +1,5 @@
 import pygame
+from datetime import date, datetime
 from menu import Menu
 from gameMode import GameMode
 from flickMode import flick
@@ -64,9 +65,12 @@ while running:
         playGame.drawFlickMode()
         if gameStart == True:
             if modeFlick.playFlick() == True:
-                db = database(modeFlick.getHits(), modeFlick.getAccuracy())
+                now = datetime.now()
+                db = database(modeFlick.getHits(), modeFlick.getAccuracy(), now)
+                db.saveGameHistory()
                 db.saveHighestHits()
                 db.saveHighestAccuracy()
+                print(db.getSessionHistory) #prints session history
                 gameOverScene = gameover(screen, modeFlick.getShots(), modeFlick.getHits(), modeFlick.getMiss())
                 if gameOverScene.checkReturnHomeOrPlayAgain() == True:
                     modeFlick = flick(screen)
