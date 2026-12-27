@@ -7,11 +7,13 @@ from gameOver import gameover
 from setting import Settings
 from dataBase import database
 from gameStatistics import Stats 
+from gameMatchHistory import matchHistory
 running = True
 gameMode = False
 gameStart = False
 gameSetting = False 
 gameStats = False 
+gameHistory = False 
 fpsOn = False
 screen = pygame.display.set_mode((800, 600))
 pygame.display.set_caption("Corestrike")
@@ -49,7 +51,7 @@ while running:
             fps = clock.tick(240)
         elif displaySetting.getUnlimitedFps() == True:
             fps = clock.tick()
-    elif gameMode == False and gameStats == False:
+    elif gameMode == False and gameStats == False and gameHistory == False :
         play.draw()
         play.isClick()
         if play.isClick() == True:
@@ -58,6 +60,8 @@ while running:
             gameSetting = True 
         elif play.isStatsClick() == True:
             gameStats = True
+        elif play.isMatchHistoryClick() == True:
+            gameHistory = True 
     elif gameMode == True:
         playGame.drawGameMode()
         if playGame.isFlickModeClick() == True:
@@ -87,6 +91,9 @@ while running:
         stat = Stats(screen, highestHits, highestAccuracy)
         stat.checkReturnHome()
         stat.drawStats()
+    elif gameHistory == True:
+        history = matchHistory(screen)
+        history.displayHistory()
 
     pygame.display.flip()      
     pygame.display.update()
