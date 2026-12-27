@@ -13,12 +13,9 @@ highestAccuracy = 0
 for row in cur.execute("SELECT accuracy FROM player"):
     highestAccuracy = row[0]
 
-addSession = 0 
-try:
-    for row in cur.execute("SELECT sessionID FROM player"):
-        addSession = row[0] + 1 
-except sqlite3.OperationalError:
-    addSession += 1 
+addSession = 1
+for row in cur.execute("SELECT sessionID FROM player WHERE sessionID IS NOT NULL"):
+    addSession = row[0] + 1
 
 class database:
     def __init__(self, currentHits, currentAccuracy, currentTimeStamp):
@@ -27,7 +24,10 @@ class database:
         self.timeStamp = currentTimeStamp
 
     def saveGameHistory(self):
-        cur.execute("INSERT INTO player VALUES (?, ?, ?, ?)", (addSession, self.hits, self.accuracy, self.timeStamp))
+        cur.execute("""
+            INSERT INTO player (sessionID, sessionHits, sessionAccuracy, timestamp)
+            VALUES (?, ?, ?, ?)
+        """, (addSession, self.hits, self.accuracy, self.timeStamp))
         con.commit()
 
     def saveHighestHits(self):
@@ -35,7 +35,7 @@ class database:
             cur.execute("DELETE FROM player WHERE hits = ?", (highestScore,))
             con.commit()
             cur.execute(
-                "INSERT INTO player VALUES (?, ?)",
+                """INSERT INTO player (hits, accuracy) VALUES (?, ?)""",
                 (self.hits, self.accuracy)
             ) 
             con.commit()
@@ -45,22 +45,24 @@ class database:
             cur.execute("DELETE FROM player WHERE accuracy = ?", (highestAccuracy,))
             con.commit()
             cur.execute(
-                "INSERT INTO player VALUES (?, ?)",
+                """INSERT INTO player (hits, accuracy) VALUES (?, ?)""",
                 (self.hits, self.accuracy)
             )
             con.commit()
 
     def getHighestHits(self):
-        for row in cur.execute("SELECT hits FROM player"):
+        for row in cur.execute("SELECT hits FROM player WHERE hits IS NOT NULL"):
             return str(row[0])
         
     def getHighestAccuracy(self):
-        for row in cur.execute("SELECT accuracy FROM player"):
+        for row in cur.execute("SELECT accuracy FROM player WHERE hits IS NOT NULL"):
             return str(row[0])
 
     def getSessionHistory(self):
+        history = ""
         for row in cur.execute("SELECT sessionID, sessionHits, sessionAccuracy,  timestamp FROM player"):
-            return "Session" + str(row[0]) + " " + "hits " + str(row[1]) + " " + "Accuracy " + str(row[2]) + " " + str(row[3])
+            history += "Session " + str(row[0]) + " " + "hits " + str(row[1]) + " " + "Accuracy " + str(row[2]) + " " + str(row[3]) + "\n"
+        return history
 
         
 # userHits = int(input("Enter hits: "))

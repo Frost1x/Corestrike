@@ -56,7 +56,7 @@ class flick:
             currentTime = time()
             elapsedTime = currentTime - self.startTime
 
-            if elapsedTime >= 60:
+            if elapsedTime >= 10:
                 return True
 
 
