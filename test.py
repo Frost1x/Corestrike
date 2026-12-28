@@ -48,32 +48,32 @@ while running:
                 min(scroll_y, content_height - HEIGHT)
             )
 
-        # Mouse click
-        if event.type == pygame.MOUSEBUTTONDOWN:
-            if event.button == 1:
-                thumb = pygame.Rect(
-                    scrollbar_x, thumb_y,
-                    scrollbar_width, thumb_height
-                )
+        # # Mouse click
+        # if event.type == pygame.MOUSEBUTTONDOWN:
+        #     if event.button == 1:
+        #         thumb = pygame.Rect(
+        #             scrollbar_x, thumb_y,
+        #             scrollbar_width, thumb_height
+        #         )
 
-                if thumb.collidepoint(event.pos):
-                    dragging = True
-                    drag_offset = event.pos[1] - thumb_y
+        #         if thumb.collidepoint(event.pos):
+        #             dragging = True
+        #             drag_offset = event.pos[1] - thumb_y
 
-                elif track.collidepoint(event.pos):
-                    if event.pos[1] < thumb_y:
-                        scroll_y -= HEIGHT // 2
-                    else:
-                        scroll_y += HEIGHT // 2
+        #         elif track.collidepoint(event.pos):
+        #             if event.pos[1] < thumb_y:
+        #                 scroll_y -= HEIGHT // 2
+        #             else:
+        #                 scroll_y += HEIGHT // 2
 
-                    scroll_y = max(
-                        0,
-                        min(scroll_y, content_height - HEIGHT)
-                    )
+        #             scroll_y = max(
+        #                 0,
+        #                 min(scroll_y, content_height - HEIGHT)
+        #             )
 
-        if event.type == pygame.MOUSEBUTTONUP:
-            if event.button == 1:
-                dragging = False
+        # if event.type == pygame.MOUSEBUTTONUP:
+        #     if event.button == 1:
+        #         dragging = False
 
         # Drag scrollbar
         if event.type == pygame.MOUSEMOTION and dragging:
@@ -109,7 +109,7 @@ while running:
     # Draw
     screen.fill((30, 30, 30))
 
-    # Draw scrollable content
+    #Draw scrollable content
     for i in range(50):
         y = i * 40 - scroll_y
 

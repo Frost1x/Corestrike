@@ -1,5 +1,5 @@
 import pygame
-from datetime import date, datetime
+import datetime
 from menu import Menu
 from gameMode import GameMode
 from flickMode import flick
@@ -22,7 +22,10 @@ modeFlick = flick(screen)
 play = Menu(screen)
 playGame = GameMode(screen)
 displaySetting = Settings(screen)
+db = database(0, 0, 0)
 clock = pygame.time.Clock()
+todayTime = ""
+matchSave = False 
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -69,9 +72,11 @@ while running:
         playGame.drawFlickMode()
         if gameStart == True:
             if modeFlick.playFlick() == True:
-                now = datetime.now()
-                db = database(modeFlick.getHits(), modeFlick.getAccuracy(), now)
-                db.saveGameHistory()
+                todayTime = datetime.datetime.now()
+                db = database(modeFlick.getHits(), modeFlick.getAccuracy(), todayTime)
+                if matchSave == False:
+                    db.saveGameHistory()
+                    matchSave = True 
                 db.saveHighestHits()
                 db.saveHighestAccuracy()
                 gameOverScene = gameover(screen, modeFlick.getShots(), modeFlick.getHits(), modeFlick.getMiss())
@@ -85,16 +90,17 @@ while running:
                 if gameMode == True:
                     gameOverScene.drawGameOver()
     elif gameStats == True:
-        db = database(0, 0, 0)
         highestHits = db.getHighestHits()
         highestAccuracy = db.getHighestAccuracy()
         stat = Stats(screen, highestHits, highestAccuracy)
         stat.checkReturnHome()
         stat.drawStats()
     elif gameHistory == True:
-        history = matchHistory(screen)
-        history.displayHistory()
-
+        history = matchHistory(screen, db.getSessionHistory())
+        history.thumbPos(event)
+        #history.displayMatchHistory()
+        history.updateThumbPos()
+        history.scrollBar()
     pygame.display.flip()      
     pygame.display.update()
 pygame.quit()

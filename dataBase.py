@@ -59,9 +59,9 @@ class database:
             return str(row[0])
 
     def getSessionHistory(self):
-        history = ""
+        history = []
         for row in cur.execute("SELECT sessionID, sessionHits, sessionAccuracy,  timestamp FROM player"):
-            history += "Session " + str(row[0]) + " " + "hits " + str(row[1]) + " " + "Accuracy " + str(row[2]) + " " + str(row[3]) + "\n"
+            history.append("Session " + str(row[0]) + " " + "hits " + str(row[1]) + " " + "Accuracy " + str(row[2]) + " " + str(row[3]))
         return history
 
         
