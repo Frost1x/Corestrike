@@ -23,6 +23,7 @@ play = Menu(screen)
 playGame = GameMode(screen)
 displaySetting = Settings(screen)
 db = database(0, 0, 0)
+history = matchHistory(screen, db.getSessionHistory())
 clock = pygame.time.Clock()
 todayTime = ""
 matchSave = False 
@@ -96,11 +97,8 @@ while running:
         stat.checkReturnHome()
         stat.drawStats()
     elif gameHistory == True:
-        history = matchHistory(screen, db.getSessionHistory())
-        history.thumbPos(event)
-        #history.displayMatchHistory()
-        history.updateThumbPos()
-        history.scrollBar()
+        #history.displayScrollBar()
+        history.displayMatchHistory(event)
     pygame.display.flip()      
     pygame.display.update()
 pygame.quit()
