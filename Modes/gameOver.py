@@ -3,8 +3,8 @@ import pygame
 class gameover:
     def __init__(self, screen, currentShots, currentHits, currentMiss):
         self.screen = screen
-        self.playAgain = pygame.transform.scale(pygame.image.load("play again.png"), (100, 50))
-        self.home = pygame.transform.scale(pygame.image.load("homebutton.png"), (100, 50))
+        self.playAgain = pygame.transform.scale(pygame.image.load("Assets/play again.png"), (100, 50))
+        self.home = pygame.transform.scale(pygame.image.load("Assets/homebutton.png"), (100, 50))
         self.rectPlayAgain = pygame.Rect(320, 270, 100, 50)
         self.rectHome = pygame.Rect(320, 330, 100, 50)
         self.myMouseX = pygame.mouse.get_pos()[0]

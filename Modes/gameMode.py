@@ -3,9 +3,9 @@ import pygame
 class GameMode:
     def __init__(self, screen):
         self.screen = screen
-        self.logo = pygame.transform.scale(pygame.image.load("Aim train logo.png"), (100, 100))
+        self.logo = pygame.transform.scale(pygame.image.load("Assets/Aim train logo.png"), (100, 100))
         self.rectForLogo = pygame.Rect(300, 50, 100, 100) 
-        self.flickLogo = pygame.transform.scale(pygame.image.load("flickbutton.png"), (100, 50))
+        self.flickLogo = pygame.transform.scale(pygame.image.load("Assets/flickbutton.png"), (100, 50))
         self.rectForFlickLogo = pygame.Rect(100, 170, 100, 50)
 
     def drawGameMode(self):

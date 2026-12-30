@@ -1,13 +1,13 @@
 import pygame
 import datetime
 from menu import Menu
-from gameMode import GameMode
-from flickMode import flick
-from gameOver import gameover
-from setting import Settings
-from dataBase import database
-from gameStatistics import Stats 
-from gameMatchHistory import matchHistory
+from Modes.gameMode import GameMode
+from Modes.flickMode import flick
+from Modes.gameOver import gameover
+from Screens.setting import Settings
+from Database.dataBase import database
+from Screens.gameStatistics import Stats 
+from History.gameMatchHistory import matchHistory
 running = True
 gameMode = False
 gameStart = False
@@ -97,7 +97,6 @@ while running:
         stat.checkReturnHome()
         stat.drawStats()
     elif gameHistory == True:
-        #history.displayScrollBar()
         history.displayMatchHistory(event)
     pygame.display.flip()      
     pygame.display.update()
