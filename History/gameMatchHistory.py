@@ -37,26 +37,26 @@ class matchHistory:
                     if self.changeScrollBarY < 0:
                         self.changeScrollBarY = 0 
                     else:
-                        self.scrollOffSet -= 30 
+                        self.scrollOffSet -= 10 
             elif event.buttons[0] == 1 and event.rel[1] > 0:
                 self.changeScrollBarY += 20 
                 if self.changeScrollBarY > 400:
                     self.changeScrollBarY = 400 
                 else:
-                    self.scrollOffSet += 30
+                    self.scrollOffSet += 10
         if event.type == pygame.MOUSEWHEEL:
             if event.y < 0:
                 self.changeScrollBarY += 20 
                 if self.changeScrollBarY > 400:
                     self.changeScrollBarY = 400 
                 else:
-                    self.scrollOffSet += 30 
+                    self.scrollOffSet += 10 
             elif event.y > 0:
                 self.changeScrollBarY -= 20 
                 if self.changeScrollBarY < 0:
                     self.changeScrollBarY = 0 
                 else:
-                    self.scrollOffSet -= 30 
+                    self.scrollOffSet -= 10 
 
         self.scrollBar.y = self.changeScrollBarY
  

@@ -9,12 +9,14 @@ class flick:
         self.hits = 0
         self.miss = 0
         self.accuracy = 0
+        self.reactionTime = 0
         self.x = random.randint(200, 500)
         self.y = random.randint(200, 500)
         self.myMouseX = pygame.mouse.get_pos()[0]
         self.myMouseY = pygame.mouse.get_pos()[1]
         self.shotsOnFire = False
         self.startTime = time()
+        self.timeReaction = time()
 
     def getShots(self):
         return self.shots
@@ -37,10 +39,13 @@ class flick:
 
         self.screen.fill((0, 0, 255))
         targetRect = pygame.draw.rect(self.screen,(255, 0, 0), (self.x, self.y, 50, 50))
-        
         if self.shotsOnFire == True:
             shotRect = pygame.draw.rect(self.screen, (0, 0, 255), (self.myMouseX, self.myMouseY, 1, 1))
             if targetRect.colliderect(shotRect):
+                currentTimeReaction = time()
+                finalTimeReaction = currentTimeReaction - self.timeReaction
+                self.reactionTime += finalTimeReaction
+                self.timeReaction = time()
                 self.hits += 1
                 self.shots += 0
                 self.myMouseX = 0

@@ -31,7 +31,13 @@ class database:
         con.commit()
 
     def saveHighestHits(self):
-        if self.hits > highestScore:
+        if highestScore is None:
+            cur.execute(
+                """INSERT INTO player (hits, accuracy) VALUES (?, ?)""",
+                (self.hits, self.accuracy)
+            ) 
+            con.commit()
+        elif self.hits > highestScore:
             cur.execute("DELETE FROM player WHERE hits = ?", (highestScore,))
             con.commit()
             cur.execute(
@@ -41,7 +47,13 @@ class database:
             con.commit()
 
     def saveHighestAccuracy(self):
-        if self.accuracy > highestAccuracy:
+        if highestAccuracy is None:
+            cur.execute(
+                """INSERT INTO player (hits, accuracy) VALUES (?, ?)""",
+                (self.hits, self.accuracy)
+            )
+            con.commit()
+        elif self.accuracy > highestAccuracy:
             cur.execute("DELETE FROM player WHERE accuracy = ?", (highestAccuracy,))
             con.commit()
             cur.execute(
