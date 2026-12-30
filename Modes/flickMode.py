@@ -62,6 +62,8 @@ class flick:
             elapsedTime = currentTime - self.startTime
 
             if elapsedTime >= 10:
+                currentReactionTime = self.reactionTime / self.hits 
+                self.reactionTime = currentReactionTime
                 return True
 
 
