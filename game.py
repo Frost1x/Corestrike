@@ -74,13 +74,13 @@ while running:
         if gameStart == True:
             if modeFlick.playFlick() == True:
                 todayTime = datetime.datetime.now()
-                db = database(modeFlick.getHits(), modeFlick.getAccuracy(), todayTime)
+                db = database(modeFlick.getHits(), modeFlick.getAccuracy(), modeFlick.getReactionTime() ,todayTime)
                 if matchSave == False:
                     db.saveGameHistory()
                     matchSave = True 
                 db.saveHighestHits()
                 db.saveHighestAccuracy()
-                gameOverScene = gameover(screen, modeFlick.getShots(), modeFlick.getHits(), modeFlick.getMiss())
+                gameOverScene = gameover(screen, modeFlick.getShots(), modeFlick.getHits(), modeFlick.getMiss(), modeFlick.getReactionTime())
                 if gameOverScene.checkReturnHomeOrPlayAgain() == True:
                     modeFlick = flick(screen)
                     modeFlick.playFlick()

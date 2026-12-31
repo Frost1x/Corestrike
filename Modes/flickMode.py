@@ -17,7 +17,7 @@ class flick:
         self.shotsOnFire = False
         self.startTime = time()
         self.timeReaction = time()
-
+        
     def getShots(self):
         return self.shots
 
@@ -30,6 +30,11 @@ class flick:
     def getAccuracy(self):
         self.accuracy = int(float((self.hits / self.shots) * 100))
         return self.accuracy
+
+    def getReactionTime(self):
+        if self.hits == 0:
+            return 0
+        return self.reactionTime / self.hits * 1000
     
     def playFlick(self):
         if pygame.mouse.get_pressed()[0]:
@@ -62,12 +67,8 @@ class flick:
             elapsedTime = currentTime - self.startTime
 
             if elapsedTime >= 10:
-                currentReactionTime = self.reactionTime / self.hits 
-                self.reactionTime = currentReactionTime
-                return True
-
-
-
+                return True 
+  
 # shotRect = pygame.draw.rect(screen, (0, 0, 255), (myMouseX, myMouseY, 1, 1))
 #                     if targetRect.colliderect(shotRect):
 #                         crosshair_cursor_strings = (   

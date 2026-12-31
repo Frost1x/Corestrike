@@ -17,8 +17,8 @@ class Stats:
         self.reactionTimeSurfaceFont = pygame.font.SysFont("Arial", 36)
         self.reactionTimeTextSurface = self.reactionTimeSurfaceFont.render("Highest Reaction Time: " + str(self.highestReactionTime) + " ms", True, (255, 0, 0))
         self.reactionTimeRect = self.reactionTimeTextSurface.get_rect()
-        self.reactionTimeRect.center = (400, 260)
-
+        self.reactionTimeRect.center = (400, 310)
+        #implement back button on the top left
 
     def drawStats(self):
         self.screen.blit(self.hitTextSurface, self.hitRect)
