@@ -93,7 +93,8 @@ while running:
     elif gameStats == True:
         highestHits = db.getHighestHits()
         highestAccuracy = db.getHighestAccuracy()
-        stat = Stats(screen, highestHits, highestAccuracy)
+        highestReactionTime = db.getHighestReactionTIme()
+        stat = Stats(screen, highestHits, highestAccuracy, highestReactionTime)
         stat.checkReturnHome()
         stat.drawStats()
     elif gameHistory == True:
