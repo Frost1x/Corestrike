@@ -75,7 +75,7 @@ while running:
             gameStart = True 
         playGame.drawFlickMode()
         if gameStart == True:
-            if modeFlick.playFlick(event) == True:
+            if modeFlick.playFlick() == True:
                 todayTime = datetime.datetime.now()
                 db = database(modeFlick.getHits(), modeFlick.getAccuracy(), modeFlick.getReactionTime() ,todayTime)
                 if matchSave == False:
@@ -86,7 +86,7 @@ while running:
                 gameOverScene = gameover(screen, modeFlick.getShots(), modeFlick.getHits(), modeFlick.getMiss(),modeFlick.getReactionTime())
                 if gameOverScene.checkReturnHomeOrPlayAgain() == True:
                     modeFlick = flick(screen)
-                    modeFlick.playFlick(event)
+                    modeFlick.playFlick()
                 elif gameOverScene.checkReturnHomeOrPlayAgain() == False:
                     gameMode = False
                     gameStart = False
