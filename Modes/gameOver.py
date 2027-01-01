@@ -21,16 +21,21 @@ class gameover:
         self.hitTextSurface = self.hitSurfaceFont.render("Hit: " + str(int(self.hits)), True, (255, 0, 0))
         self.hitRect = self.hitTextSurface.get_rect()
         self.hitRect.center = (370, 180)
+        self.missSurfaceFont = pygame.font.SysFont("Arial", 36)
+        self.missTextSurface = self.missSurfaceFont.render("Miss: " + str(int(self.miss - 1)), True, (255, 0, 0))
+        self.missRect = self.missTextSurface.get_rect()
+        self.missRect.center = (370, 255)
         self.reactionTimeSurfaceFont = pygame.font.SysFont("Arial", 36)
         self.reactionTimeSurface = self.reactionTimeSurfaceFont.render("Reaction time: " + str(int(self.reactionTime)) + "ms", True, (255, 0, 0))
         self.reactionTimeRect = self.reactionTimeSurface.get_rect()
-        self.reactionTimeRect.center = (370, 255)
+        self.reactionTimeRect.center = (370, 290)
 
     def drawGameOver(self):
         self.screen.blit(self.playAgain, self.rectPlayAgain)
         self.screen.blit(self.home, self.rectHome)
         self.screen.blit(self.accuracyTextSurface, self.accuracyRect)
         self.screen.blit(self.hitTextSurface, self.hitRect)
+        self.screen.blit(self.missTextSurface, self.missRect)
         self.screen.blit(self.reactionTimeSurface, self.reactionTimeRect)
 
     def checkReturnHomeOrPlayAgain(self):

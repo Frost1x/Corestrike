@@ -33,10 +33,13 @@ class Settings:
         self.rectForOnLogo = pygame.Rect(100, 220, 100, 50)
         self.offLogo = pygame.transform.scale(pygame.image.load("Assets/off.png"), (100, 50))
         self.rectForOffLogo = pygame.Rect(230, 220, 100, 50)
+        self.backButton = pygame.transform.scale(pygame.image.load("Assets/backbutton.png"), (100, 50))
+        self.rectBackButton = pygame.Rect(10, 540, 100, 50)
         self.myMouseX = pygame.mouse.get_pos()[0]
         self.myMouseY = pygame.mouse.get_pos()[1]
 
     def drawSettings(self):
+        self.screen.fill((17, 24, 39))
         self.screen.blit(self.displayTextSurface, self.displayRect)
         self.screen.blit(self.fpsTextSurface, self.fpsRect)
         self.screen.blit(self.fps30Logo, self.rectForfps30Logo)
@@ -49,9 +52,8 @@ class Settings:
         self.screen.blit(self.fpsOnFontTextSurface, self.fpsOnRect)
         self.screen.blit(self.onLogo, self.rectForOnLogo)
         self.screen.blit(self.offLogo, self.rectForOffLogo)
+        self.screen.blit(self.backButton, self.rectBackButton)
 
-    def displaySettings(self):
-        self.screen.fill((17, 24, 39))
 
     def get30Fps(self):
         self.myMouseX = pygame.mouse.get_pos()[0]
@@ -130,3 +132,11 @@ class Settings:
         fpsText = f"FPS: {int(frames)}"
         fpsSurface = font.render(fpsText, True, (0, 255, 0))
         self.screen.blit(fpsSurface, (700, 10))
+
+    def isBackButtonClick(self):
+        myMouseX = pygame.mouse.get_pos()[0]
+        myMouseY = pygame.mouse.get_pos()[1]
+        if pygame.mouse.get_pressed()[0]:
+            triggerButton1 = pygame.draw.rect(self.screen, (0,0,0), (myMouseX, myMouseY, 1,1))
+            if triggerButton1.colliderect(self.rectBackButton):
+                return True
