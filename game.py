@@ -22,7 +22,7 @@ modeFlick = flick(screen)
 play = Menu(screen)
 playGame = GameMode(screen)
 displaySetting = Settings(screen)
-db = database(0, 0, 0, 0)
+db = database(0, 0, 0, 0, 0)
 history = matchHistory(screen, db.getSessionHistory())
 clock = pygame.time.Clock()
 todayTime = ""
@@ -77,12 +77,13 @@ while running:
         if gameStart == True:
             if modeFlick.playFlick() == True:
                 todayTime = datetime.datetime.now()
-                db = database(modeFlick.getHits(), modeFlick.getAccuracy(), modeFlick.getReactionTime() ,todayTime)
+                db = database(modeFlick.getHits(), modeFlick.getMiss() ,modeFlick.getAccuracy(), modeFlick.getReactionTime() ,todayTime)
                 if matchSave == False:
                     db.saveGameHistory()
                     matchSave = True 
                 db.saveHighestHits()
                 db.saveHighestAccuracy()
+                db.saveLowestReactionTime()
                 gameOverScene = gameover(screen, modeFlick.getShots(), modeFlick.getHits(), modeFlick.getMiss(),modeFlick.getReactionTime())
                 if gameOverScene.checkReturnHomeOrPlayAgain() == True:
                     modeFlick = flick(screen)
@@ -96,8 +97,9 @@ while running:
     elif gameStats == True:
         highestHits = db.getHighestHits()
         highestAccuracy = db.getHighestAccuracy()
-        highestReactionTime = db.getHighestReactionTIme()
-        stat = Stats(screen, highestHits, highestAccuracy, highestReactionTime)
+        highestReactionTime = db.getLowestReactionTIme()
+        lowestMiss = db.getMiss()
+        stat = Stats(screen, highestHits, lowestMiss ,highestAccuracy ,highestReactionTime)
         if stat.checkReturnHome() == True:
             gameMode = False 
             gameStart = False 

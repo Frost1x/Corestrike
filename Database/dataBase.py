@@ -3,11 +3,16 @@ con = sqlite3.connect("database.db")
 
 cur = con.cursor()
 
-cur.execute("CREATE TABLE IF NOT EXISTS player(hits, accuracy, reactionTime, sessionID, sessionHits , sessionAccuracy,timestamp)")
+cur.execute("CREATE TABLE IF NOT EXISTS player(hits, miss , accuracy, reactionTime, sessionID, sessionHits , sessionAccuracy,timestamp)")
 
 highestHits = 0 
 for row in cur.execute("SELECT hits FROM player"):
-    highestHits = row[0]
+    if row[0] is not None and row[0] > highestHits:
+        highestHits = row[0]
+
+lowestMiss = 0 
+for row in cur.execute("SELECT miss FROM player"):
+    lowestMiss = row[0]
 
 highestAccuracy = 0 
 for row in cur.execute("SELECT accuracy FROM player"):
@@ -22,8 +27,9 @@ for row in cur.execute("SELECT sessionID FROM player WHERE sessionID IS NOT NULL
     addSession = row[0] + 1
 
 class database:
-    def __init__(self, currentHits, currentAccuracy, currentReactionTime, currentTimeStamp):
+    def __init__(self, currentHits, currentMiss ,currentAccuracy, currentReactionTime, currentTimeStamp):
         self.hits = currentHits 
+        self.miss = currentMiss
         self.accuracy = currentAccuracy
         self.timeStamp = currentTimeStamp
         self.reactionTime = currentReactionTime
@@ -38,66 +44,71 @@ class database:
     def saveHighestHits(self):
         if highestHits is None:
             cur.execute(
-                """INSERT INTO player (hits, accuracy, reactionTime) VALUES (?, ?, ?)""",
-                (self.hits, self.accuracy, self.reactionTime)
+                """INSERT INTO player (hits, miss) VALUES (?, ?)""",
+                (self.hits, self.miss)
             ) 
             con.commit()
         elif self.hits > highestHits:
             cur.execute("DELETE FROM player WHERE hits = ?", (highestHits,))
             con.commit()
             cur.execute(
-                """INSERT INTO player (hits, accuracy, reactionTime) VALUES (?, ?, ?)""",
-                (self.hits, self.accuracy, self.reactionTime)
+                """INSERT INTO player (hits, miss) VALUES (?, ?)""",
+                (self.hits, self.miss)
             ) 
             con.commit()
+    
 
     def saveHighestAccuracy(self):
         if highestAccuracy is None:
             cur.execute(
-                """INSERT INTO player (hits, accuracy, reactionTime) VALUES (?, ?, ?)""",
-                (self.hits, self.accuracy, self.reactionTime)
+                """INSERT INTO player (accuracy) VALUES (?)""",
+                (self.accuracy,)
             )
             con.commit()
         elif self.accuracy > highestAccuracy:
             cur.execute("DELETE FROM player WHERE accuracy = ?", (highestAccuracy,))
             con.commit()
             cur.execute(
-                """INSERT INTO player (hits, accuracy, reactionTime) VALUES (?, ?, ?)""",
-                (self.hits, self.accuracy, self.reactionTime)
+                """INSERT INTO player (accuracy) VALUES (?)""",
+                (self.accuracy,)
             )
             con.commit()
     
-    def saveHighestReactionTime(self):
+    def saveLowestReactionTime(self):
         if highestReactionTime is None:
             cur.execute(
-                """INSERT INTO player (hits, accuracy, reactionTime)""",
-                (self.hits, self.accuracy, self.reactionTime)
+                """INSERT INTO player (reactionTime) VALUES (?)""",
+                (self.reactionTime,)
             )
             con.commit()
-        elif self.reactionTime > highestReactionTime:
-            cur.execute("DELETE FROM player WHERE reactionTime = ?", (highestReactionTime))
+        elif self.reactionTime < highestReactionTime:
+            cur.execute("DELETE FROM player WHERE reactionTime = ?", (highestReactionTime,))
             con.commit()
             cur.execute(
-                """INSERT INTO player (hits, accuracy, reactionTime)""",
-                (self.hits, self.accuracy, self.reactionTime)
+                """INSERT INTO player (reactionTime) VALUES (?)""",
+                (self.reactionTime,)
             )
             con.commit()
     
     def getHighestHits(self):
         for row in cur.execute("SELECT hits FROM player WHERE hits IS NOT NULL"):
             return str(row[0])
-        
+
+    def getMiss(self):
+        for row in cur.execute("SELECT miss FROM player WHERE miss IS NOT NULL"):
+            return str(row[0])
+    
     def getHighestAccuracy(self):
-        for row in cur.execute("SELECT accuracy FROM player WHERE hits IS NOT NULL"):
+        for row in cur.execute("SELECT accuracy FROM player WHERE accuracy IS NOT NULL"):
             return str(row[0])
 
-    def getHighestReactionTIme(self):
-        for row in cur.execute("SELECT reactionTime FROM player WHERE hits IS NOT NULL"):
+    def getLowestReactionTIme(self):
+        for row in cur.execute("SELECT reactionTime FROM player WHERE reactionTime IS NOT NULL"):
             return str(row[0])
-        
+
     def getSessionHistory(self):
         history = []
-        for row in cur.execute("SELECT sessionID, sessionHits, sessionAccuracy,  timestamp FROM player"):
+        for row in cur.execute("SELECT sessionID, sessionHits, sessionAccuracy,  timestamp FROM player WHERE sessionID IS NOT NULL"):
             history.append("Session " + str(row[0]) + " " + "hits " + str(row[1]) + " " + "Accuracy " + str(row[2]) + "%" + " " + str(row[3]))
         return history
 
