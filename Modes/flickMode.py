@@ -9,12 +9,15 @@ class flick:
         self.hits = 0
         self.miss = 0
         self.accuracy = 0
+        self.reactionTime = 0
         self.x = random.randint(200, 500)
         self.y = random.randint(200, 500)
         self.myMouseX = pygame.mouse.get_pos()[0]
         self.myMouseY = pygame.mouse.get_pos()[1]
         self.shotsOnFire = False
         self.startTime = time()
+        self.timeReaction = time()
+        self.canClick = True
 
     def getShots(self):
         return self.shots
@@ -28,39 +31,47 @@ class flick:
     def getAccuracy(self):
         self.accuracy = int(float((self.hits / self.shots) * 100))
         return self.accuracy
+
+    def getReactionTime(self):
+        if self.hits == 0:
+            return 0
+        return self.reactionTime / self.hits * 1000
+
     
     def playFlick(self):
-        if pygame.mouse.get_pressed()[0]:
-            self.myMouseX = pygame.mouse.get_pos()[0]
-            self.myMouseY = pygame.mouse.get_pos()[1]
-            self.shotsOnFire = True
-
+        self.myMouseX = pygame.mouse.get_pos()[0]
+        self.myMouseY = pygame.mouse.get_pos()[1]
+        
         self.screen.fill((0, 0, 255))
         targetRect = pygame.draw.rect(self.screen,(255, 0, 0), (self.x, self.y, 50, 50))
-        
-        if self.shotsOnFire == True:
-            shotRect = pygame.draw.rect(self.screen, (0, 0, 255), (self.myMouseX, self.myMouseY, 1, 1))
+        shotRect = pygame.Rect(self.myMouseX, self.myMouseY, 1, 1)
+
+        clicked = False
+        if pygame.mouse.get_pressed()[0]:
+            if self.canClick:
+                clicked = True
+            self.canClick = False
+        else:
+            self.canClick = True
+
+        if clicked:
+            self.shots += 1
             if targetRect.colliderect(shotRect):
+                currentTimeReaction = time()
+                self.reactionTime += currentTimeReaction - self.timeReaction
+                self.timeReaction = currentTimeReaction
                 self.hits += 1
-                self.shots += 0
-                self.myMouseX = 0
-                self.myMouseY = 0
                 self.x = random.randint(200, 500)
                 self.y = random.randint(200, 500)
-            if pygame.mouse.get_pressed()[0]:
-                self.shots += 1 
-                self.hits += 0
             else:
-                self.miss += 1 
-       
-            currentTime = time()
-            elapsedTime = currentTime - self.startTime
+                self.miss += 1
+            
+        currentTime = time()
+        elapsedTime = currentTime - self.startTime
 
-            if elapsedTime >= 60:
-                return True
-
-
-
+        if elapsedTime >= 10:
+            return True
+        
 # shotRect = pygame.draw.rect(screen, (0, 0, 255), (myMouseX, myMouseY, 1, 1))
 #                     if targetRect.colliderect(shotRect):
 #                         crosshair_cursor_strings = (   
