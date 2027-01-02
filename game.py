@@ -83,8 +83,8 @@ while running:
                     matchSave = True 
                 db.saveHighestHits()
                 db.saveHighestAccuracy()
-                print(db.getSessionHistory) #prints session history
-                gameOverScene = gameover(screen, modeFlick.getShots(), modeFlick.getHits(), modeFlick.getMiss())
+                db.saveLowestReactionTime()
+                gameOverScene = gameover(screen, modeFlick.getShots(), modeFlick.getHits(), modeFlick.getMiss(),modeFlick.getReactionTime())
                 if gameOverScene.checkReturnHomeOrPlayAgain() == True:
                     modeFlick = flick(screen)
                     modeFlick.playFlick()
@@ -95,7 +95,6 @@ while running:
                 if gameMode == True:
                     gameOverScene.drawGameOver()
     elif gameStats == True:
-        db = database(0, 0)
         highestHits = db.getHighestHits()
         highestAccuracy = db.getHighestAccuracy()
         highestReactionTime = db.getLowestReactionTIme()
